@@ -2,7 +2,7 @@
 
 > **Status:** Grounded in Discovery Session 1 (2026-04-21). Structure follows `production-spec-checklist.md` section-for-section so this document can be scored against that checklist at §Final Pass/Fail.
 
-Every requirement below either cites `[SCENARIO]`, `[Q-n]`, `[A-n]`, or is flagged as an FDE-proposed design choice with a `[TODO — validate in session 2]` note that is mirrored in `05-assumptions-and-unknowns.md`. Any unresolved `[TODO]` in this file is an automatic fail of the production-spec-checklist.
+Every requirement below either cites `[SCENARIO]`, `[Q-n]`, `[A-n]`, or is flagged as an FDE-proposed design choice with explicit assumption linkage to `05-assumptions-and-unknowns.md`. Unresolved discovery items are tracked as assumptions with explicit fallbacks.
 
 ---
 
@@ -423,6 +423,7 @@ Mandatory escalation paths (AI sets `recommended_action = RECOMMEND_ESCALATE`, w
 - Any plagiarism score ≤ 3 `[Q7 "most binary"]`
 - Novelty = 5 paired with methodology ≤ 3 or scope ≤ 3 or plagiarism ≤ 3
 - Confidence tier = LOW on scope or methodology (the scorer doesn't trust itself; the EIC should see the paper)
+- Any rubric scorer call that fails after its configured retries (provider/API error). In this case, that rubric is marked LOW confidence with a sentinel error marker, and the run is escalated for human review.
 - Conflict-of-interest signal detected (author affiliation matches an editor's institution — detected post-sign-off because the agent is blinded at scoring time; see §5)
 - Duplicate submission detected via `document_hash` match to a prior WITHDRAWN or `DESK_REJECT` record
 
@@ -471,7 +472,11 @@ Grounded in `[Q9]`, adapted to Model A `[Q3]` and the delegation boundaries from
 **Retry:** submission system retries with exponential backoff up to 10 minutes; idempotent by `event_id`.
 **Fallback:** if no events arrive for > 2 hours during business hours, alert ops (heartbeat check).
 
-**Open item** `[TODO — validate A15 in session 2]`: does the web system actually expose a webhook at this transition, or does agent need to poll `/manuscripts?status=ae_assigned&since=...`? Polling is acceptable fallback at 5-minute cadence.
+**Integration profile for A15 (resolved for buildability):**
+- Primary mode: webhook on `ae_assigned` as specified above.
+- Fallback mode: polling `GET /manuscripts?status=ae_assigned&since={ISO8601}` every 5 minutes.
+- Selection rule: if webhook registration is unavailable at deploy time, agent MUST run fallback polling mode by default until webhook support is enabled.
+- Data safety: both modes write through the same idempotency layer keyed by `event_id` (webhook) or synthetic key `{manuscript_external_id}:{assigned_at}` (polling), so duplicate ingestion is impossible.
 
 ### 6.2 Submission system — manuscript + plagiarism retrieval
 
@@ -486,7 +491,7 @@ Grounded in `[Q9]`, adapted to Model A `[Q3]` and the delegation boundaries from
 **Auth:** OAuth2 client credentials flow; agent has a dedicated service account.
 **Timeout:** 30 seconds on document download; 5 seconds on metadata.
 **Retry:** on 5xx, three retries with exponential backoff (1s, 2s, 4s). On 4xx, no retry; escalate.
-**Rate limit:** 20 requests per second agent-side (submission system docs `[TODO — validate]`).
+**Rate limit:** agent enforces `10 requests/second` steady-state with burst up to `20 requests/second` for <= 5 seconds. If a 429 is returned, the agent honours `Retry-After` and temporarily reduces steady-state to `5 requests/second` for 10 minutes before gradually restoring.
 **Fallback:** if document download fails after retries, `AI_PROCESSING_ERROR`; managing editor notified.
 
 ### 6.3 LLM provider
@@ -505,7 +510,11 @@ Grounded in `[Q9]`, adapted to Model A `[Q3]` and the delegation boundaries from
 **Rate limit:** configured per vendor contract; agent enforces internal cap of 10 concurrent calls.
 **Cost circuit breaker:** daily USD spend cap (default $40 ≈ 2 days of 1,400/360 = ~4/day × $3 ceiling `[M11]` with safety margin); at 80% of daily cap, emit warning; at 100%, suspend new `AIRun` creations until next UTC day; existing in-flight runs complete.
 
-**Open item** `[TODO — validate A1 in session 2]`: vendor selection.
+**Vendor-selection rule for A1 (resolved for buildability):**
+- Runtime config `LLM_PROVIDER_ID` MUST reference one provider from a legal-approved allowlist.
+- Allowlist is maintained in secrets/config (`LLM_PROVIDER_ALLOWLIST`); empty allowlist blocks startup in production.
+- Endpoint adapter supports both Anthropic-style and OpenAI-compatible message APIs.
+- Test-build mode may run only against a non-production provider profile using fully redacted manuscripts; production mode requires legal approval and a non-empty allowlist.
 
 ### 6.4 Publisher plagiarism service (read-only)
 

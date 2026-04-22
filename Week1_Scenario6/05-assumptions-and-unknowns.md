@@ -11,29 +11,33 @@ This file contains only the **current** assumptions and unknowns that are still 
 - `[Known]` — sufficiently clarified for current design decisions
 - `[Assumed]` — accepted working assumption, monitor in build/validation
 - `[Flagged for Validation]` — unresolved and must be validated in next touchpoint
+- `Applicability` — where the assumption is load-bearing:
+  - `TEST_BUILD` — needed for prototype/build-loop work
+  - `PRODUCTION` — required before real deployment
+  - `BOTH` — impacts both test build and production
 
 ---
 
 ## Current Ledger (A1–A16)
 
-| ID | Assumption / Unknown | Current status | Confidence | Source |
-|---|---|---|---|---|
-| A1 | Third-party LLM use is legally approvable for confidential manuscripts | `[Flagged for Validation]` | medium | Q2 |
-| A2 | Historical data quality is sufficient for evaluation set | `[Flagged for Validation]` | low-medium | Q4, Q9 |
-| A3 | Scope-fit can be grounded on journal corpus + grey-band handling | `[Assumed]` | medium-high | Q7 |
-| A4 | Adoption model is AI-advisory with human sign-off on every paper (option A) | `[Known]` | high | Q3 |
-| A5 | Primary T2FD target is 4 weeks; AE must not re-read full paper | `[Known]` | medium-high | Q6 |
-| A6 | Reviewed artifact is text manuscript (no code/dataset-first review path) | `[Assumed]` | medium-high | Q9 (indirect) |
-| A7 | Plagiarism is publisher-owned; agent consumes existing report | `[Known]` | medium-high | Q8, Q9 |
-| A8 | Run-rate budget ceiling is low single-digit USD per paper | `[Assumed]` | medium | indirect |
-| A9 | Confidence calibration is monitoring signal, not routing gate | `[Assumed]` | medium | Q3 |
-| A10 | False-accept target shape is known (<=1-2/year), exact number still unstable | `[Flagged for Validation]` | high on shape / medium on number | Q1 |
-| A11 | Burnout KPI should use 12-month re-invitation rate; baseline unknown | `[Flagged for Validation]` | medium-high on metric / low on baseline | Q5 |
-| A12 | System of record is web submission system (not Excel) | `[Known]` | medium | Q9 |
-| A13 | Author identity must be blinded during scoring to avoid senior-author bias pattern | `[Flagged for Validation]` | medium | Q11 |
-| A14 | AE-EIC disagreement flow must prevent AI becoming default tiebreaker | `[Flagged for Validation]` | medium | Q11 |
-| A15 | Managing editor is first-class role; integration point still unclear | `[Flagged for Validation]` | high on role / low on integration | Q9 |
-| A16 | Appeal-reversals are high-signal supplemental evaluation set | `[Flagged for Validation]` | medium | Q10 |
+| ID | Assumption / Unknown | Current status | Applicability | Confidence | Source |
+|---|---|---|---|---|---|
+| A1 | Third-party LLM use is legally approvable for confidential manuscripts | `[Flagged for Validation]` | `PRODUCTION` | medium | Q2 |
+| A2 | Historical data quality is sufficient for evaluation set | `[Flagged for Validation]` | `PRODUCTION` | low-medium | Q4, Q9 |
+| A3 | Scope-fit can be grounded on journal corpus + grey-band handling | `[Assumed]` | `TEST_BUILD` | medium-high | Q7 |
+| A4 | Adoption model is AI-advisory with human sign-off on every paper (option A) | `[Known]` | `BOTH` | high | Q3 |
+| A5 | Primary T2FD target is 4 weeks; AE must not re-read full paper | `[Known]` | `BOTH` | medium-high | Q6 |
+| A6 | Reviewed artifact is text manuscript (no code/dataset-first review path) | `[Assumed]` | `TEST_BUILD` | medium-high | Q9 (indirect) |
+| A7 | Plagiarism is publisher-owned; agent consumes existing report | `[Known]` | `BOTH` | medium-high | Q8, Q9 |
+| A8 | Run-rate budget ceiling is low single-digit USD per paper | `[Assumed]` | `BOTH` | medium | indirect |
+| A9 | Confidence calibration is monitoring signal, not routing gate | `[Assumed]` | `BOTH` | medium | Q3 |
+| A10 | False-accept target shape is known (<=1-2/year), exact number still unstable | `[Flagged for Validation]` | `BOTH` | high on shape / medium on number | Q1 |
+| A11 | Burnout KPI should use 12-month re-invitation rate; baseline unknown | `[Flagged for Validation]` | `PRODUCTION` | medium-high on metric / low on baseline | Q5 |
+| A12 | System of record is web submission system (not Excel) | `[Known]` | `BOTH` | medium | Q9 |
+| A13 | Author identity must be blinded during scoring to avoid senior-author bias pattern | `[Flagged for Validation]` | `BOTH` | medium | Q11 |
+| A14 | AE-EIC disagreement flow must prevent AI becoming default tiebreaker | `[Flagged for Validation]` | `BOTH` | medium | Q11 |
+| A15 | Managing editor is first-class role; integration point still unclear | `[Flagged for Validation]` | `PRODUCTION` | high on role / low on integration | Q9 |
+| A16 | Appeal-reversals are high-signal supplemental evaluation set | `[Flagged for Validation]` | `PRODUCTION` | medium | Q10 |
 
 ---
 
@@ -154,9 +158,9 @@ This file contains only the **current** assumptions and unknowns that are still 
 ### A15 — Managing-editor integration point
 
 - **Why it matters:** determines ingestion architecture.
-- **Current understanding:** role existence is confirmed; technical hand-off event still unknown.
-- **What breaks if wrong:** event-driven design may fail; may need polling fallback.
-- **Next validation:** confirm webhook/API at `assigned_to_AE` transition.
+- **Current understanding:** role existence is confirmed; canonical ingestion event is `ae_assigned`. Runtime mode (webhook availability vs polling fallback) remains environment-dependent.
+- **What breaks if wrong:** if webhook mode is unavailable and polling fallback is not correctly configured, manuscripts can be delayed entering `AIRun`.
+- **Next validation:** confirm webhook registration/API support for `ae_assigned` and verify polling fallback parity.
 - **Owner:** FDE + managing editor.
 
 ### A16 — Appeal-reversal supplemental dataset
@@ -172,7 +176,7 @@ This file contains only the **current** assumptions and unknowns that are still 
 ## Next Validation Priorities
 
 1. **A2 + A16:** data probe with managing editor (extractability and label quality).
-2. **A15:** integration contract on hand-off event (`assigned_to_AE` webhook/API/polling fallback).
+2. **A15:** integration contract on hand-off event (`ae_assigned` webhook/API/polling fallback).
 3. **A1:** legal path for vendor contract terms (no training, retention, jurisdiction).
 4. **A13 + A14:** UX and governance validation with EIC + at least one AE.
 5. **A10 + A11:** finalize measurable KPI baselines where journal currently lacks instrumentation.
