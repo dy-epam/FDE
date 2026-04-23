@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "scope-fit-scorer"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+    "sentence-transformers>=2.7",
+    "numpy>=1.24",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["scope_fit_scorer*"]

@@ -49,7 +49,7 @@ build-loop/
 
 | # | Date | Capability | Gap category | Fix location | Status |
 |---|------|-----------|---------------|--------------|--------|
-| 1 | TBD  | Scope-fit scorer | TBD | TBD | prompt drafted — not yet handed to Claude Code |
+| 1 | 2026-04-23 | Scope-fit scorer | 1 (spec ambiguity) + 3 (S2 test expectation) | `build-loop/iteration-1/prompt.md` (§2.4, §5 step 3, §6.2); `tests/test_scorer.py` (S2) | closed — 24/24 tests pass |
 
 ---
 

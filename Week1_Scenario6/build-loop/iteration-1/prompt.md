@@ -51,6 +51,21 @@ The corpus represents the last 24–36 months of published titles + abstracts. I
 
 A string identifier like `"2026-Q2-v1"` that MUST appear on the output.
 
+### 2.4 Public API (required)
+
+Expose a function like:
+
+```python
+def score(
+    manuscript: Manuscript,
+    corpus: list[CorpusArticle],
+    rubric_version: str,
+    today: date | None = None,
+) -> ScopeFitScore: ...
+```
+
+`today` is the reference date for the “last 24 months” window. If `today is None`, use the real current date. For tests, callers MUST be able to pass a fixed `today` so results are independent of wall-clock time.
+
 ---
 
 ## 3. Output
@@ -93,7 +108,13 @@ class ScopeFitScore:
 
 1. Validate inputs. Empty `abstract` or `sections_parsed_ok == False` → raise `InvalidManuscriptError`.
 2. `language_detected != "en"` → return `value=3, confidence="LOW"`, sub-scores all 3, single evidence citation flagging the language, and a rationale that explicitly says the scope rubric cannot be applied confidently on non-English content. Do NOT return value=1 for language alone.
-3. Compute **`audience_alignment`**: embed `title + abstract` (use `sentence-transformers/all-MiniLM-L6-v2` or equivalent; the choice is yours but it must be reproducible and noted in the rationale). Compute cosine similarity against each corpus article's `title + abstract` embedding. Take top-K=5 matches.
+3. Compute **`audience_alignment`**: embed `title + abstract` (use `sentence-transformers/all-MiniLM-L6-v2` or equivalent; the choice is yours but it must be reproducible and noted in the rationale). Compute cosine similarity against each corpus article's `title + abstract` embedding. Take top-K=5 matches (stable tie-break: higher similarity first; if two articles tie on similarity, break ties by ascending `id`).
+   - Map **`avg_sim`** = mean similarity across those top-5 to an integer 1..5:
+     - 1 if `avg_sim < 0.25`
+     - 2 if `0.25 ≤ avg_sim < 0.35`
+     - 3 if `0.35 ≤ avg_sim < 0.45`
+     - 4 if `0.45 ≤ avg_sim < 0.55`
+     - 5 if `avg_sim ≥ 0.55`
 4. Compute **`recent_content_match`**: filter top-K to articles with `published_at` within the last 24 months from today, and count how many have similarity ≥ 0.55. Score is:
    - 5 if ≥ 3 matches
    - 4 if 2 matches
@@ -127,7 +148,9 @@ Write all of these. Every one must pass.
 
 **Input:** manuscript whose abstract is a proof about module theory, no statistical content. Same corpus.
 
-**Expected:** `value=1 or 2`, `confidence="MEDIUM"` or `HIGH`, `audience_alignment ≤ 2`, rationale explicitly mentions "no statistical content" or "no applied statistical method".
+**Expected:** `value=1 or 2`, `confidence="LOW"`, `audience_alignment ≤ 2`, rationale explicitly mentions "no statistical content" or "no applied statistical method".
+
+> Note: even if the subject matter is *obviously* non-statistics to a human, the retriever can still return **very low** similarity to a statistics corpus, which should drive **`confidence="LOW"`** if max top-K similarity is below 0.30 (per §5 step 7). The `value` may still be a clear fail, but confidence is about *retrieval strength* (and rule checks), not human “obviousness”.
 
 ### 6.3 Non-English paper (E1)
 
