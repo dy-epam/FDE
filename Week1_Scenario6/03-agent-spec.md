@@ -2,7 +2,7 @@
 
 > **Status:** Grounded in Discovery Session 1 (2026-04-21). Structure follows `production-spec-checklist.md` section-for-section so this document can be scored against that checklist at §Final Pass/Fail.
 
-Every requirement below either cites `[SCENARIO]`, `[Q-n]`, `[A-n]`, or is flagged as an FDE-proposed design choice with explicit assumption linkage to `05-assumptions-and-unknowns.md`. Unresolved discovery items are tracked as assumptions with explicit fallbacks.
+Every requirement below either cites `[SCENARIO]`, `[Q-n]`, `[A-n]`, or is flagged as an FDE-proposed design choice with a `[TODO — validate in session 2]` note that is mirrored in `05-assumptions-and-unknowns.md`. Any unresolved `[TODO]` in this file is an automatic fail of the production-spec-checklist.
 
 ---
 
@@ -79,6 +79,9 @@ AE_REVIEWING      → AE currently working
   ├─ → AE_AMENDED      (AE accepted the direction but changed at least one rubric finding)
   ├─ → AE_OVERRIDDEN   (AE reversed the direction of the AI recommendation)
   └─ → AE_REASSIGNED   (AE recused themselves; managing editor reassigns)
+
+AE_REASSIGNED
+  └─ → AI_RECOMMENDED  (managing editor assigns a new AE; existing AIRun is reused, no re-scoring)
 
 AE_ENDORSED / AE_AMENDED / AE_OVERRIDDEN
   └─ → EIC_PENDING     (auto, on AE sign)
@@ -221,6 +224,8 @@ Attributes:
 - redaction_audit: record of what was redacted (section headers, length) [A13]
 ```
 
+`confidence_tier` roll-up rule (mandatory): computed only at `FINALIZED` as the minimum of the five rubric confidences under ordering `LOW < MEDIUM < HIGH` ("worst-rubric wins"). This field is a summary for editor UI/reporting and does not replace per-rubric confidence checks in §4.
+
 ### 2.7 Decision
 
 ```
@@ -292,13 +297,15 @@ Each rubric is the core IP of the system. Every definition below is grounded in 
 
 **Scale.**
 
-| Value | Meaning | Anchor case from `[Q7]` |
-|---|---|---|
-| 1 | Clear fail | Pure-math proof with no statistical application; ML-engineering paper with no inferential content. |
-| 2 | Leaning fail | Statistical content present but applied to a domain no recent issue covers, and no argument for relevance. |
-| 3 | Grey middle | Borderline relevance to current readership; could go either way. |
-| 4 | Leaning pass | Clearly in scope of a recent issue's topic, minor mismatch of article type or framing. |
-| 5 | Clear pass | Statistical method applied in a domain the readership works in; matches recent content mapping. |
+
+| Value | Meaning      | Anchor case from `[Q7]`                                                                                    |
+| ----- | ------------ | ---------------------------------------------------------------------------------------------------------- |
+| 1     | Clear fail   | Pure-math proof with no statistical application; ML-engineering paper with no inferential content.         |
+| 2     | Leaning fail | Statistical content present but applied to a domain no recent issue covers, and no argument for relevance. |
+| 3     | Grey middle  | Borderline relevance to current readership; could go either way.                                           |
+| 4     | Leaning pass | Clearly in scope of a recent issue's topic, minor mismatch of article type or framing.                     |
+| 5     | Clear pass   | Statistical method applied in a domain the readership works in; matches recent content mapping.            |
+
 
 **Sub-scores produced.** `audience_alignment`, `recent_content_match`, `article_type_match`. Each reported on the same 1–5 scale with one-line evidence.
 
@@ -314,13 +321,15 @@ Each rubric is the core IP of the system. Every definition below is grounded in 
 
 **Scale.**
 
-| Value | Meaning | Anchor case from `[Q7]` |
-|---|---|---|
-| 1 | Clear fail | Hypothesis test on data that plainly violates its assumptions with no acknowledgement; simulation with n=1. |
-| 2 | Leaning fail | Major methodological gap (no sensitivity analysis, missing assumption check) that peer review cannot repair. |
-| 3 | Grey middle | Methodology defensible but underspecified; sensitivity analysis absent but data look robust. |
-| 4 | Leaning pass | Stated assumptions, partial sensitivity analysis, honest empirical argument. |
-| 5 | Clear pass | Assumptions stated, checked, or justified; sensitivity analysis present; methodology appropriate to the claim. |
+
+| Value | Meaning      | Anchor case from `[Q7]`                                                                                        |
+| ----- | ------------ | -------------------------------------------------------------------------------------------------------------- |
+| 1     | Clear fail   | Hypothesis test on data that plainly violates its assumptions with no acknowledgement; simulation with n=1.    |
+| 2     | Leaning fail | Major methodological gap (no sensitivity analysis, missing assumption check) that peer review cannot repair.   |
+| 3     | Grey middle  | Methodology defensible but underspecified; sensitivity analysis absent but data look robust.                   |
+| 4     | Leaning pass | Stated assumptions, partial sensitivity analysis, honest empirical argument.                                   |
+| 5     | Clear pass   | Assumptions stated, checked, or justified; sensitivity analysis present; methodology appropriate to the claim. |
+
 
 **Sub-scores produced.** `assumptions_stated`, `assumption_validation`, `sample_size_adequacy`, `missing_data_handling`, `reporting_guideline_compliance` (CONSORT / STROBE / PRISMA as applicable).
 
@@ -334,13 +343,15 @@ Each rubric is the core IP of the system. Every definition below is grounded in 
 
 **Scale.**
 
-| Value | Meaning | Anchor case from `[Q7]` |
-|---|---|---|
-| 1 | Clear fail | Visibly a repackaging with no new insight — and even here, hedge: applications sometimes **are** the novelty. |
-| 2 | Leaning fail | Re-parameterisation of prior work with no new application or finding. |
-| 3 | Grey middle | New application of a known method, debatable whether it advances the field. |
-| 4 | Leaning pass | States what's new, cites current literature, not a re-parameterisation. |
-| 5 | Clear pass | Clearly states a knowledge gap, fills it, references are current (< 5 years), advances or refines the field. |
+
+| Value | Meaning      | Anchor case from `[Q7]`                                                                                       |
+| ----- | ------------ | ------------------------------------------------------------------------------------------------------------- |
+| 1     | Clear fail   | Visibly a repackaging with no new insight — and even here, hedge: applications sometimes **are** the novelty. |
+| 2     | Leaning fail | Re-parameterisation of prior work with no new application or finding.                                         |
+| 3     | Grey middle  | New application of a known method, debatable whether it advances the field.                                   |
+| 4     | Leaning pass | States what's new, cites current literature, not a re-parameterisation.                                       |
+| 5     | Clear pass   | Clearly states a knowledge gap, fills it, references are current (< 5 years), advances or refines the field.  |
+
 
 **Sub-scores produced.** `gap_statement_present`, `literature_currency` (average age of references), `contribution_articulated`, `so_what_passed`.
 
@@ -356,13 +367,15 @@ Each rubric is the core IP of the system. Every definition below is grounded in 
 
 **Scale.**
 
-| Value | Meaning |
-|---|---|
-| 1 | Clear fail. Literal reuse without citation OR substantial self-plagiarism confirmed in Introduction/Discussion. |
-| 2 | Leaning fail. >25% similarity with matches concentrated outside Methods + References. |
-| 3 | Grey middle. 20–25% similarity; requires human scan. |
-| 4 | Leaning pass. <20% similarity with properly-cited reuse. |
-| 5 | Clear pass. Properly cited reuse or none. |
+
+| Value | Meaning                                                                                                         |
+| ----- | --------------------------------------------------------------------------------------------------------------- |
+| 1     | Clear fail. Literal reuse without citation OR substantial self-plagiarism confirmed in Introduction/Discussion. |
+| 2     | Leaning fail. >25% similarity with matches concentrated outside Methods + References.                           |
+| 3     | Grey middle. 20–25% similarity; requires human scan.                                                            |
+| 4     | Leaning pass. <20% similarity with properly-cited reuse.                                                        |
+| 5     | Clear pass. Properly cited reuse or none.                                                                       |
+
 
 Plagiarism scores are reported **unaggregated** — that is, they are **not** averaged into any composite score. See §4.
 
@@ -376,13 +389,15 @@ Plagiarism scores are reported **unaggregated** — that is, they are **not** av
 
 **Scale.**
 
-| Value | Meaning | Anchor case from `[Q7]` |
-|---|---|---|
-| 1 | Clear fail | Can't tell from the abstract what was done; figures unreadable or missing. |
-| 2 | Leaning fail | Substantial readability barrier; peer reviewer would spend effort on form before content. |
-| 3 | Grey middle | Rough in places; a peer reviewer could engage with rewrites. |
-| 4 | Leaning pass | Clear abstract, usable figures, minor style issues. |
-| 5 | Clear pass | Reviewer can engage on first read. |
+
+| Value | Meaning      | Anchor case from `[Q7]`                                                                   |
+| ----- | ------------ | ----------------------------------------------------------------------------------------- |
+| 1     | Clear fail   | Can't tell from the abstract what was done; figures unreadable or missing.                |
+| 2     | Leaning fail | Substantial readability barrier; peer reviewer would spend effort on form before content. |
+| 3     | Grey middle  | Rough in places; a peer reviewer could engage with rewrites.                              |
+| 4     | Leaning pass | Clear abstract, usable figures, minor style issues.                                       |
+| 5     | Clear pass   | Reviewer can engage on first read.                                                        |
+
 
 **Sub-scores.** `abstract_legibility`, `structure_imrad_compliance`, `figure_legibility`, `anonymisation_integrity` (for double-blind; checks accidentally-left author metadata in file properties).
 
@@ -392,19 +407,23 @@ Plagiarism scores are reported **unaggregated** — that is, they are **not** av
 
 **Not a weighted sum.** A weighted sum would bury exactly the signals the EIC cares about. Instead: a **rule table**.
 
-| Condition | Recommended action |
-|---|---|
-| Plagiarism = 1 | `RECOMMEND_REJECT` (always, regardless of other scores) |
-| Plagiarism = 2 OR 3 | `RECOMMEND_ESCALATE` (EIC-priority on this one) |
-| Methodology = 1 AND plagiarism ≥ 4 | `RECOMMEND_REJECT` |
-| Methodology = 2 AND scope ≥ 3 AND novelty ≤ 3 | `RECOMMEND_REVISE` |
-| Scope = 1 | `RECOMMEND_REJECT` |
-| Scope = 2 AND novelty ≤ 3 | `RECOMMEND_REJECT` |
-| Novelty = 5 AND methodology ≥ 3 AND scope ≥ 3 AND plagiarism ≥ 4 | `RECOMMEND_SEND_TO_PEER_REVIEW` |
-| Novelty = 5 AND any(methodology, scope, plagiarism) < 3 | `RECOMMEND_ESCALATE` (the old draft's "auto-approve" rule is explicitly disallowed; high novelty paired with a red flag goes to humans with both signals prominent) |
-| Baseline quality = 1 AND others ≤ 3 | `RECOMMEND_REJECT` |
-| All of [scope ≥ 4, methodology ≥ 3, novelty ≥ 3, plagiarism ≥ 4, baseline ≥ 3] | `RECOMMEND_SEND_TO_PEER_REVIEW` |
-| Otherwise | `RECOMMEND_REVISE` |
+Aggregation guard (mandatory, evaluated before table rows): if plagiarism confidence is `LOW`, `recommended_action` cannot be `RECOMMEND_SEND_TO_PEER_REVIEW`; any table outcome that would otherwise produce `RECOMMEND_SEND_TO_PEER_REVIEW` is forced to `RECOMMEND_ESCALATE`.
+
+
+| Condition                                                                      | Recommended action                                                                                                                                                  |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Plagiarism = 1                                                                 | `RECOMMEND_REJECT` (always, regardless of other scores)                                                                                                             |
+| Plagiarism = 2 OR 3                                                            | `RECOMMEND_ESCALATE` (EIC-priority on this one)                                                                                                                     |
+| Methodology = 1 AND plagiarism ≥ 4                                             | `RECOMMEND_REJECT`                                                                                                                                                  |
+| Methodology = 2 AND scope ≥ 3 AND novelty ≤ 3                                  | `RECOMMEND_REVISE`                                                                                                                                                  |
+| Scope = 1                                                                      | `RECOMMEND_REJECT`                                                                                                                                                  |
+| Scope = 2 AND novelty ≤ 3                                                      | `RECOMMEND_REJECT`                                                                                                                                                  |
+| Novelty = 5 AND methodology ≥ 3 AND scope ≥ 3 AND plagiarism ≥ 4               | `RECOMMEND_SEND_TO_PEER_REVIEW`                                                                                                                                     |
+| Novelty = 5 AND any(methodology, scope, plagiarism) < 3                        | `RECOMMEND_ESCALATE` (the old draft's "auto-approve" rule is explicitly disallowed; high novelty paired with a red flag goes to humans with both signals prominent) |
+| Baseline quality = 1 AND others ≤ 3                                            | `RECOMMEND_REJECT`                                                                                                                                                  |
+| All of [scope ≥ 4, methodology ≥ 3, novelty ≥ 3, plagiarism ≥ 4, baseline ≥ 3] | `RECOMMEND_SEND_TO_PEER_REVIEW`                                                                                                                                     |
+| Otherwise                                                                      | `RECOMMEND_REVISE`                                                                                                                                                  |
+
 
 Baseline quality = 1 never alone triggers reject when other rubrics are strong — that is a rewrite request, not a desk reject `[Q7]`.
 
@@ -414,16 +433,16 @@ The rule table is stored as configuration, versioned with `Rubric`, and changes 
 
 ---
 
-## 4. Decision logic
+## 4. Decision logicTODO
 
-All decision logic in the agent terminates at `RECOMMEND_*`. No decision is final until a Decision row is written per §2.7.
+All decision logic in the agent terminates at `RECOMMEND_`*. No decision is final until a Decision row is written per §2.7.
 
 Mandatory escalation paths (AI sets `recommended_action = RECOMMEND_ESCALATE`, which surfaces the paper in the EIC's priority view):
 
 - Any plagiarism score ≤ 3 `[Q7 "most binary"]`
 - Novelty = 5 paired with methodology ≤ 3 or scope ≤ 3 or plagiarism ≤ 3
 - Confidence tier = LOW on scope or methodology (the scorer doesn't trust itself; the EIC should see the paper)
-- Any rubric scorer call that fails after its configured retries (provider/API error). In this case, that rubric is marked LOW confidence with a sentinel error marker, and the run is escalated for human review.
+- Plagiarism confidence = LOW (including missing plagiarism report on §6.2 404 or stale report)
 - Conflict-of-interest signal detected (author affiliation matches an editor's institution — detected post-sign-off because the agent is blinded at scoring time; see §5)
 - Duplicate submission detected via `document_hash` match to a prior WITHDRAWN or `DESK_REJECT` record
 
@@ -437,7 +456,7 @@ Grounded in `[Q9]`, adapted to Model A `[Q3]` and the delegation boundaries from
 2. **Managing editor** performs sanity check, triggers publisher plagiarism screen, assigns one of three AEs by subject area. SLA ~1 working day `[Q9]`.
 3. **Agent ingestion.** Submission system emits event `ae_assigned` on state transition; agent subscribes. Agent creates `AIRun` and moves `Manuscript.status` to `AI_PARSING`.
 4. **Redacted parse.** Agent extracts canonical sections (title, abstract, intro, methods, results, discussion, references); strips author block; computes `document_hash`. If parse or redaction fails → `AI_PROCESSING_ERROR`; managing editor notified after 2 retries.
-5. **Rubric scoring.** Five scorers run (§3) in parallel. Plagiarism scorer consumes `PlagiarismReport` artefact fetched from submission system. If no report exists, plagiarism runs LOW confidence and `recommended_action` cannot be `RECOMMEND_SEND_TO_PEER_REVIEW`.
+5. **Rubric scoring.** Five scorers run (§3) in parallel. Plagiarism scorer consumes `PlagiarismReport` artefact fetched from submission system. If no report exists, plagiarism runs LOW confidence and the aggregation guard in §3.6 forbids `RECOMMEND_SEND_TO_PEER_REVIEW` (routing to `RECOMMEND_ESCALATE` when needed).
 6. **Aggregation.** Rule table §3.6 maps scores to `recommended_action`. `AIRun` finalized; `Manuscript.status → AI_RECOMMENDED`.
 7. **Post to AE queue.** AE receives a structured view: recommendation, per-rubric score with evidence, confidence tier, and the paper's own claimed contribution (novelty-surfacing rule `[Q11]`). **No author identity is shown in this view.**
 8. **AE action.** Within 3 working days, AE clicks one of: `Endorse`, `Amend` (with structured form per rubric), `Override` (flip direction with required free-text). AE sees author identity here, after their scoring-time decision is committed.
@@ -472,11 +491,7 @@ Grounded in `[Q9]`, adapted to Model A `[Q3]` and the delegation boundaries from
 **Retry:** submission system retries with exponential backoff up to 10 minutes; idempotent by `event_id`.
 **Fallback:** if no events arrive for > 2 hours during business hours, alert ops (heartbeat check).
 
-**Integration profile for A15 (resolved for buildability):**
-- Primary mode: webhook on `ae_assigned` as specified above.
-- Fallback mode: polling `GET /manuscripts?status=ae_assigned&since={ISO8601}` every 5 minutes.
-- Selection rule: if webhook registration is unavailable at deploy time, agent MUST run fallback polling mode by default until webhook support is enabled.
-- Data safety: both modes write through the same idempotency layer keyed by `event_id` (webhook) or synthetic key `{manuscript_external_id}:{assigned_at}` (polling), so duplicate ingestion is impossible.
+**Open item** `[TODO — validate A15 in session 2]`: does the web system actually expose a webhook at this transition, or does agent need to poll `/manuscripts?status=ae_assigned&since=...`? Polling is acceptable fallback at 5-minute cadence.
 
 ### 6.2 Submission system — manuscript + plagiarism retrieval
 
@@ -491,7 +506,7 @@ Grounded in `[Q9]`, adapted to Model A `[Q3]` and the delegation boundaries from
 **Auth:** OAuth2 client credentials flow; agent has a dedicated service account.
 **Timeout:** 30 seconds on document download; 5 seconds on metadata.
 **Retry:** on 5xx, three retries with exponential backoff (1s, 2s, 4s). On 4xx, no retry; escalate.
-**Rate limit:** agent enforces `10 requests/second` steady-state with burst up to `20 requests/second` for <= 5 seconds. If a 429 is returned, the agent honours `Retry-After` and temporarily reduces steady-state to `5 requests/second` for 10 minutes before gradually restoring.
+**Rate limit:** 20 requests per second agent-side (submission system docs `[TODO — validate]`).
 **Fallback:** if document download fails after retries, `AI_PROCESSING_ERROR`; managing editor notified.
 
 ### 6.3 LLM provider
@@ -510,17 +525,13 @@ Grounded in `[Q9]`, adapted to Model A `[Q3]` and the delegation boundaries from
 **Rate limit:** configured per vendor contract; agent enforces internal cap of 10 concurrent calls.
 **Cost circuit breaker:** daily USD spend cap (default $40 ≈ 2 days of 1,400/360 = ~4/day × $3 ceiling `[M11]` with safety margin); at 80% of daily cap, emit warning; at 100%, suspend new `AIRun` creations until next UTC day; existing in-flight runs complete.
 
-**Vendor-selection rule for A1 (resolved for buildability):**
-- Runtime config `LLM_PROVIDER_ID` MUST reference one provider from a legal-approved allowlist.
-- Allowlist is maintained in secrets/config (`LLM_PROVIDER_ALLOWLIST`); empty allowlist blocks startup in production.
-- Endpoint adapter supports both Anthropic-style and OpenAI-compatible message APIs.
-- Test-build mode may run only against a non-production provider profile using fully redacted manuscripts; production mode requires legal approval and a non-empty allowlist.
+**Open item** `[TODO — validate A1 in session 2]`: vendor selection.
 
 ### 6.4 Publisher plagiarism service (read-only)
 
 **Direction:** outbound read, via submission system §6.2 — the agent does **not** call the plagiarism service directly. This simplifies auth and keeps the existing publisher relationship unchanged `[A7]`.
 
-If §6.2 returns 404 on the plagiarism-report endpoint (screen not yet complete or skipped on resubmission), plagiarism rubric is scored with LOW confidence and cannot clear `RECOMMEND_SEND_TO_PEER_REVIEW` per §3.6.
+If §6.2 returns 404 on the plagiarism-report endpoint (screen not yet complete or skipped on resubmission), plagiarism rubric is scored with LOW confidence; by §3.6 aggregation guard this cannot result in `RECOMMEND_SEND_TO_PEER_REVIEW` and is escalated per §4.
 
 ### 6.5 Outbound to authors
 
@@ -536,18 +547,20 @@ If §6.2 returns 404 on the plagiarism-report endpoint (screen not yet complete 
 
 ### 7.1 Cost classification per operation
 
-| Operation | Cost tier | Per-paper estimate |
-|---|---|---|
-| Document download + parse | CHEAP | ~$0.00 |
-| Author-block redaction | CHEAP (local) | ~$0.00 |
-| Journal-corpus retrieval for scope fit | CHEAP (cached embeddings) | ~$0.01 |
-| Scope fit scoring (1 LLM call) | MODERATE | ~$0.30 |
-| Methodology scoring (1 LLM call, longer context) | MODERATE | ~$0.60 |
-| Novelty scoring (1 LLM call, introduction + references) | MODERATE | ~$0.40 |
-| Plagiarism interpretation (1 LLM call on `normalised_summary`) | CHEAP | ~$0.10 |
-| Baseline quality scoring (1 LLM call, abstract + figures) | CHEAP | ~$0.20 |
-| Aggregation (local rule table) | CHEAP (local) | ~$0.00 |
-| **Total per manuscript** | | **~$1.60 target; ≤ $3 ceiling** `[M11]` |
+
+| Operation                                                      | Cost tier                 | Per-paper estimate                      |
+| -------------------------------------------------------------- | ------------------------- | --------------------------------------- |
+| Document download + parse                                      | CHEAP                     | ~$0.00                                  |
+| Author-block redaction                                         | CHEAP (local)             | ~$0.00                                  |
+| Journal-corpus retrieval for scope fit                         | CHEAP (cached embeddings) | ~$0.01                                  |
+| Scope fit scoring (1 LLM call)                                 | MODERATE                  | ~$0.30                                  |
+| Methodology scoring (1 LLM call, longer context)               | MODERATE                  | ~$0.60                                  |
+| Novelty scoring (1 LLM call, introduction + references)        | MODERATE                  | ~$0.40                                  |
+| Plagiarism interpretation (1 LLM call on `normalised_summary`) | CHEAP                     | ~$0.10                                  |
+| Baseline quality scoring (1 LLM call, abstract + figures)      | CHEAP                     | ~$0.20                                  |
+| Aggregation (local rule table)                                 | CHEAP (local)             | ~$0.00                                  |
+| **Total per manuscript**                                       |                           | **~$1.60 target; ≤ $3 ceiling** `[M11]` |
+
 
 ### 7.2 Amortisation
 
@@ -636,3 +649,4 @@ Every item here is either directly sourced to discovery or is a load-bearing gua
 - `A13` / `A14` — UX validation of blinded scoring + disagreement-flow-UI with EIC + at least one AE.
 - `A15` — confirm submission system integration pattern (webhook vs polling) and `ae_assigned` event availability.
 - Unresolved `[Q3 surfaced-but-not-asked]`: who signs off during EIC absence (holiday, illness)?
+
