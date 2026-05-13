@@ -1,0 +1,11 @@
+Denis — read your draft this morning. Three things I need answered before end of day Friday.
+
+Board update is in six weeks. Your milestone table has confidence-routed autonomous submissions going live in Weeks 5 and 6 — which means the first time the system is actually doing the job I'm paying for is the same week as my board meeting. That's not a demo; that's a photo finish. And you've called Week 1 a "discovery-completion week, not a build week." I've heard that before. Two of my prior AI projects opened the same way — first month was understanding the business, and both shipped nothing. Tell me what's actually running by end of Week 2, and what I'm looking at in Week 6 that I can put in front of the board.
+
+Your Phase 0 has my coordinators reviewing every proposal the agent generates — for four weeks. Each of them is currently handling around 120 decisions a day. Your design keeps them at that volume and asks them to review agent output on top of it. Walk me through that math. Where does the coordinator time come from? If you need to slow down proposal throughput during those four weeks to make the review workable, tell me — but then also tell me what that does to the speed advantage you're promising me.
+
+I mentioned your design to Kim this morning. Her first question was immediate: when the agent proposes the wrong nurse and the hospital calls back — who makes that call? Right now that's her. You have an escalation queue in the design, but she put it plainly: "A dashboard doesn't call anybody." I need to know what the failure handoff looks like in her terms — which cases reach her, how fast, and what she actually does with them. Not the system diagram. What Kim does on Monday morning when something goes wrong.
+
+What I want from you by end of day: tell me what's demonstrably running in six weeks, show me how coordinator review in Phase 0 stays inside the hours they actually have, and give me the failure-handoff answer in language Kim would recognize. Get those three right and we're moving.
+
+— Marcus

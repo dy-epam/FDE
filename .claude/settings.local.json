@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pytest tests/ -v)",
+      "Bash(python -m pytest tests/ -v)",
+      "Bash(python -m pytest tests/ -v --tb=short)",
+      "PowerShell(powershell -ExecutionPolicy Bypass -File \"C:\\\\Dev\\\\FDE_week1\\\\Week2_Scenario6\\\\Agent Playbook\\\\scripts\\\\bootstrap-playbook.ps1\" -TargetFolder \"C:\\\\Dev\\\\FDE_week1\\\\Week2_gate\\\\specification-synthesis-loop\\\\2026-05-06\" -ScenarioId \"G2\" -ScenarioName \"Apex Distribution Customer Operations\")",
+      "Bash(python -m pytest tests/ -q --tb=short)",
+      "Bash(python -m pytest tests/ -q)",
+      "Bash(python -c \"print\\('S1:',round\\(400*4/60*250\\)\\); print\\('S2:',round\\(180*12/60*250\\)\\); print\\('S3:',round\\(90*18/60*250\\)\\); print\\('S4:',round\\(60*28/60*250\\)\\)\")",
+      "Bash(python -c \"s1=400*4/60*250; s2=180*12/60*250; s3=90*18/60*250; s4=60*28/60*250; print\\('S1 actual:',s1,'stated: 4267'\\); print\\('S2 actual:',s2,'stated: 7200'\\); print\\('S3 actual:',s3,'stated: 5400'\\); print\\('S4 actual:',s4,'stated: 5600'\\); print\\('Total actual:',s1+s2+s3+s4,'stated: 22467'\\)\")",
+      "Bash(python -c \"# If GPS confirmed: value rises to 4, feasibility rises to 5 \\(per artifact 03 §4.3 upside\\); print\\('If value=4, feasibility=5:'\\); print\\(\\(5*0.4\\)+\\(4*0.4\\)+\\(5*0.2\\)\\); print\\('If value=4, feasibility=4 \\(unchanged\\):'\\); print\\(\\(5*0.4\\)+\\(4*0.4\\)+\\(4*0.2\\)\\); print\\('Artifact 03 says GPS upside raises feasibility to 5, score to 4.2'\\); print\\('Artifact 06 says GPS raises VALUE from 3 to 4, score to 4.4 -- check:'\\); print\\(\\(5*0.4\\)+\\(4*0.4\\)+\\(4*0.2\\)\\)\")",
+      "Bash(python -c \"# TC-01 scores: Rule=5, ExcVol=2, Risk=2, Data=4, Rev=5; check against threshold: Rule>=4\\(Y\\), ExcVol<=2\\(Y\\), Risk<=2\\(Y\\), Data>=4\\(Y\\), Rev>=4\\(Y\\) -- SHOULD be eligible for FULLY_AGENTIC; print\\('TC-01 meets FULLY_AGENTIC criteria:', 5>=4 and 2<=2 and 2<=2 and 4>=4 and 5>=4\\)\")",
+      "Bash(pip install *)",
+      "Bash(python -m pytest test_parser.py -v)"
+    ]
+  }
+}

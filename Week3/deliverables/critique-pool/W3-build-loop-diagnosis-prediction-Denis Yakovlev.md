@@ -1,0 +1,1 @@
+The hardest part of build-loop diagnosis for me will be finding gaps when the application isn't fully built yet. Mostly I think it will be Ambiguities and Design gaps.

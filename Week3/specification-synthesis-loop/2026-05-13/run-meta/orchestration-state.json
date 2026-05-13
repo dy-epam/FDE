@@ -1,0 +1,12 @@
+{
+  "scenario_id": "W3-MedFlex-G3",
+  "scenario_name": "MedFlex Gate 3 — Specification review & fix cycle",
+  "target_folder": "Week3/specification-synthesis-loop/2026-05-13",
+  "review_root": "Week3/specification-synthesis-loop/2026-05-13",
+  "findings_file": "run-meta/findings.jsonl",
+  "findings_events_file": "run-meta/findings.events.jsonl",
+  "current_stage": "REVIEW_IDLE",
+  "status": "READY",
+  "updated_at": "2026-05-13T14:00:00+02:00",
+  "notes": "Paths migrated from Week3/specifications/specification-synthesis-loop/ to Week3/specification-synthesis-loop/"
+}

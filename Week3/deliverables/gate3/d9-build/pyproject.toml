@@ -1,0 +1,16 @@
+[project]
+name = "medflex-intake-parser"
+version = "0.1.0"
+description = "MedFlex Intake Parser Agent - parses free-text ServiceNow shift requests into structured shift records"
+requires-python = ">=3.11"
+dependencies = [
+    "openai>=1.0",
+    "pydantic>=2.0",
+    "httpx>=0.25",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.21",
+]

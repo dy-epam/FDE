@@ -1,0 +1,3 @@
+{"timestamp":"2026-05-13T12:00:00+02:00","finding_id":null,"event":"LOG_INIT","actor":"system","payload":{"message":"findings.events.jsonl — append-only audit log for finding status changes"}}
+{"timestamp":"2026-05-13T18:30:00+02:00","finding_id":"W3-G3-ALIGN-001","event":"STATUS_CHANGE","actor":"claude-opus","payload":{"from":"open","to":"resolved","resolution":"RUNBOOK.md Target folder updated to Week3/deliverables/gate3"}}
+{"timestamp":"2026-05-13T18:30:00+02:00","finding_id":"W3-G3-ALIGN-003","event":"STATUS_CHANGE","actor":"claude-opus","payload":{"from":"open","to":"resolved","resolution":"Added production-spec-checklist.md as input reference in prompts/04-capability-spec-agent-prompt.md"}}

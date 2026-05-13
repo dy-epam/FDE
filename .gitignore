@@ -1,0 +1,7 @@
+# Local defence session notes — not versioned
+Week3/deliverables/gate3/defence/
+
+# Python caches (e.g. Week3 d9-build)
+__pycache__/
+*.py[cod]
+.pytest_cache/

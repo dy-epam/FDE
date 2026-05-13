@@ -1,0 +1,40 @@
+{
+  "unit_types": [
+    {
+      "canonical": "ICU",
+      "synonyms": ["intensive care", "intensive care unit", "critical care"],
+      "default_credentials": ["RN", "ACLS", "BLS"]
+    },
+    {
+      "canonical": "ICCU",
+      "synonyms": ["intermediate care", "step-down", "step down", "progressive care"],
+      "default_credentials": ["RN", "ACLS", "BLS"]
+    },
+    {
+      "canonical": "MED_SURG",
+      "synonyms": ["med surg", "medical surgical", "med/surg", "general med"],
+      "default_credentials": ["RN", "BLS"]
+    },
+    {
+      "canonical": "ER",
+      "synonyms": ["emergency", "emergency room", "emergency dept", "ED"],
+      "default_credentials": ["RN", "ACLS", "BLS", "PALS"]
+    },
+    {
+      "canonical": "OR",
+      "synonyms": ["operating room", "surgery", "surgical"],
+      "default_credentials": ["RN", "BLS"]
+    },
+    {
+      "canonical": "NICU",
+      "synonyms": ["neonatal ICU", "neonatal intensive care", "neonatal"],
+      "default_credentials": ["RN", "NRP", "BLS"]
+    },
+    {
+      "canonical": "L_AND_D",
+      "synonyms": ["labor and delivery", "L&D", "labour and delivery", "maternity"],
+      "default_credentials": ["RN", "BLS", "NRP"]
+    }
+  ],
+  "version": "1.0"
+}
